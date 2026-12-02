@@ -178,7 +178,7 @@ leadership/
 <!-- RECENT:START -->
 | Repository | Description | Language | Last push |
 |---|---|---|---|
-| [Gestion_thon](https://github.com/Firas-eng-hub/Gestion_thon) | — | `TypeScript` | 2026-11-30 |
+| [Gestion_thon](https://github.com/Firas-eng-hub/Gestion_thon) | — | `TypeScript` | 2026-12-01 |
 | [Agent-Bazzar](https://github.com/Firas-eng-hub/Agent-Bazzar) | AI agents that haggle and buy for you: buyer agents negotiate live with the seller agen… | `Python` | 2026-11-29 |
 | [Enit_Connect](https://github.com/Firas-eng-hub/Enit_Connect) | ENIT Connect — career platform for ENIT students, alumni and companies. React + TypeScr… | `HTML` | 2026-11-20 |
 | [Olivesoft-Pres](https://github.com/Firas-eng-hub/Olivesoft-Pres) | OliveBranch technical pitch deck — CSTAM 3.0 (team Intégrale IT): from public tender to… | `JavaScript` | 2026-11-12 |
