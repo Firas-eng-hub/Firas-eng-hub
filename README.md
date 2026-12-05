@@ -182,7 +182,7 @@ leadership/
 | [Gestion_thon](https://github.com/Firas-eng-hub/Gestion_thon) | — | `TypeScript` | 2026-12-01 |
 | [Enit_Connect](https://github.com/Firas-eng-hub/Enit_Connect) | ENIT Connect — career platform for ENIT students, alumni and companies. React + TypeScr… | `HTML` | 2026-11-20 |
 | [Olivesoft-Pres](https://github.com/Firas-eng-hub/Olivesoft-Pres) | OliveBranch technical pitch deck — CSTAM 3.0 (team Intégrale IT): from public tender to… | `JavaScript` | 2026-11-12 |
-| [NIDS-TinyML](https://github.com/Firas-eng-hub/NIDS-TinyML) | A research prototype for training a network-flow classifier on CSE-CIC-IDS2018 CSVs, ex… | `Python` | 2026-11-10 |
+| [Olivesoft](https://github.com/Firas-eng-hub/Olivesoft) | RFP intelligence pipeline: detect an IT tender → research its organisation → match requ… | `JavaScript` | 2026-11-12 |
 <!-- RECENT:END -->
 
 ### `$ top` — activity
