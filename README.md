@@ -178,7 +178,7 @@ leadership/
 <!-- RECENT:START -->
 | Repository | Description | Language | Last push |
 |---|---|---|---|
-| [Agent-Bazzar](https://github.com/Firas-eng-hub/Agent-Bazzar) | AI agents that haggle and buy for you: buyer agents negotiate live with the seller agen… | `Python` | 2026-12-19 |
+| [Agent-Bazzar](https://github.com/Firas-eng-hub/Agent-Bazzar) | AI agents that haggle and buy for you: buyer agents negotiate live with the seller agen… | `Python` | 2026-12-20 |
 | [Enit_Connect](https://github.com/Firas-eng-hub/Enit_Connect) | ENIT Connect — career platform for ENIT students, alumni and companies. React + TypeScr… | `TypeScript` | 2026-12-14 |
 | [RL-CHESS-ENDGAME](https://github.com/Firas-eng-hub/RL-CHESS-ENDGAME) | — | `Jupyter Notebook` | 2026-12-12 |
 | [Insertion](https://github.com/Firas-eng-hub/Insertion) | For a presentation | `HTML` | 2026-12-10 |
