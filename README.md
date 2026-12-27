@@ -178,11 +178,11 @@ leadership/
 <!-- RECENT:START -->
 | Repository | Description | Language | Last push |
 |---|---|---|---|
+| [Olivesoft](https://github.com/Firas-eng-hub/Olivesoft) | RFP intelligence pipeline: detect an IT tender → research its organisation → match requ… | `JavaScript` | 2026-12-26 |
+| [notehub](https://github.com/Firas-eng-hub/notehub) | NoteHub — a deliberately vulnerable notes app and stored-XSS lab (CWE-79): correct back… | `HTML` | 2026-12-26 |
 | [Enit_Connect](https://github.com/Firas-eng-hub/Enit_Connect) | ENIT Connect — career platform for ENIT students, alumni and companies. React + TypeScr… | `TypeScript` | 2026-12-23 |
 | [Agent-Bazzar](https://github.com/Firas-eng-hub/Agent-Bazzar) | AI agents that haggle and buy for you: buyer agents negotiate live with the seller agen… | `Python` | 2026-12-20 |
 | [RL-CHESS-ENDGAME](https://github.com/Firas-eng-hub/RL-CHESS-ENDGAME) | — | `Jupyter Notebook` | 2026-12-12 |
-| [Insertion](https://github.com/Firas-eng-hub/Insertion) | For a presentation | `HTML` | 2026-12-10 |
-| [Gestion_thon](https://github.com/Firas-eng-hub/Gestion_thon) | — | `TypeScript` | 2026-12-10 |
 <!-- RECENT:END -->
 
 ### `$ top` — activity
