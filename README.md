@@ -1,8 +1,8 @@
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/hero.webp" /><img src="assets/hero.webp" width="100%" alt="Firas Berriri. Cloud, DevOps and MLOps. Open to a 6-month PFE internship from February 2027." /></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/hero.webp" /><img src="assets/hero.webp" width="100%" alt="Firas Berriri. Cloud, DevOps and AI. Open to a 6-month PFE internship from February 2027." /></picture>
 
 <a href="https://www.linkedin.com/in/mohamed-firas-berriri-287b06337/"><img src="assets/linkedin.svg" width="49.5%" alt="LinkedIn" /></a> <a href="mailto:mohamedfiras.berriri@etudiant-enit.utm.tn"><img src="assets/email.svg" width="49.5%" alt="Email" /></a>
 
-I'm **Mohamed Firas Berriri**, a final-year telecommunications engineering student at **ENIT** in Tunis, specialising in cloud. I build things that run: Kubernetes clusters, CI/CD pipelines, machine learning on a microcontroller, a modem made of sound. I'm looking for a **6-month PFE in Cloud, DevOps or MLOps from February 2027**.
+I'm **Mohamed Firas Berriri**, a final-year telecommunications engineering student at **ENIT** in Tunis, specialising in cloud. I build things that run: Kubernetes clusters, CI/CD pipelines, machine learning on a microcontroller, a modem made of sound. I'm looking for a **6-month PFE in Cloud, DevOps or AI from February 2027**.
 
 ## Selected work
 
@@ -91,7 +91,7 @@ Deployed and configured multi-node Kubernetes clusters with Kubespray and Ansibl
 <br>
 
 **Mohamed Firas Berriri** — élève ingénieur en dernière année de Télécommunications à l'**ENIT**, spécialité Cloud.<br>
-Je recherche un **PFE de 6 mois à partir de février 2027** en **Cloud, DevOps ou MLOps**.
+Je recherche un **PFE de 6 mois à partir de février 2027** en **Cloud, DevOps ou IA**.
 
 - **DRÄXLMAIER Group (METS)** — Stage automatisation des processus · juil.–août 2026 : workflow de gestion des badges visiteurs et stagiaires (Forms, SharePoint, Power Automate, Word, Outlook), adopté par l'entreprise.
 - **ACTIA Engineering Services** — PFA2 · déc. 2025–mai 2026 : détecteur d'intrusions réseau TinyML (Random Forest, CSE-CIC-IDS2018) quantifié en INT16 sur STM32 — **87,25 %** de précision, ~100 Ko de flash, ~1 Ko de RAM.
@@ -101,4 +101,4 @@ Je recherche un **PFE de 6 mois à partir de février 2027** en **Cloud, DevOps 
 
 </details>
 
-<a href="mailto:mohamedfiras.berriri@etudiant-enit.utm.tn"><img src="assets/open.svg" width="100%" alt="Open for a 6-month Cloud, DevOps or MLOps PFE from February 2027" /></a>
+<a href="mailto:mohamedfiras.berriri@etudiant-enit.utm.tn"><img src="assets/open.svg" width="100%" alt="Open for a 6-month Cloud, DevOps or AI PFE from February 2027" /></a>
