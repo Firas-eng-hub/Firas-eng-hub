@@ -1,8 +1,8 @@
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/hero.webp" /><img src="assets/hero.webp" width="100%" alt="Firas Berriri. Cloud, DevOps and AI. Open to a 6-month PFE internship from February 2027." /></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/hero.webp" /><img src="assets/hero.webp" width="100%" alt="Firas Berriri. Cloud, DevOps and AI. Open to a 6-month PFE internship from February or March 2027." /></picture>
 
 <a href="https://www.linkedin.com/in/mohamed-firas-berriri-287b06337/"><img src="assets/linkedin.svg" width="49.5%" alt="LinkedIn" /></a> <a href="mailto:mohamedfiras.berriri@etudiant-enit.utm.tn"><img src="assets/email.svg" width="49.5%" alt="Email" /></a>
 
-I'm **Mohamed Firas Berriri**, a final-year telecommunications engineering student at **ENIT** in Tunis, specialising in cloud. I build things that run: Kubernetes clusters, CI/CD pipelines, machine learning on a microcontroller, a modem made of sound. I'm looking for a **6-month PFE in Cloud, DevOps or AI from February 2027**.
+I'm **Mohamed Firas Berriri**, a final-year telecommunications engineering student at **ENIT** in Tunis, specialising in cloud. I build things that run: Kubernetes clusters, CI/CD pipelines, machine learning on a microcontroller, a modem made of sound. I'm looking for a **6-month PFE in Cloud, DevOps or AI from February or March 2027**, with housing available in **Lyon and Paris**.
 
 ## Selected work
 
@@ -19,12 +19,17 @@ I'm **Mohamed Firas Berriri**, a final-year telecommunications engineering stude
 | Project | What it does | Built with |
 |---|---|---|
 | **Airwave**<br>[live](https://airwave-nine.vercel.app) · [code](https://github.com/Firas-eng-hub/airwave) | Sends text between two phones through speaker and microphone, even in airplane mode. The OFDM modem is written from scratch. | TypeScript |
-| **AgentBazaar**<br>[code](https://github.com/Firas-eng-hub/Agent-Bazzar) | A buyer agent negotiates with three shops at once inside a signed spending limit, then settles through a crash-safe escrow saga. | Python, Dapr, k3s, ArgoCD, Ansible |
+| **AgentBazaar**<br>[code](https://github.com/Firas-eng-hub/Agent-Bazzar) | LLM buyer agents negotiate with three seller agents inside a signed spending limit, then settle through a crash-safe escrow saga. 9 microservices, GitOps on k3s: push to production in about 8 minutes. Team of 2. | FastAPI, Dapr, k3s, Helm, Argo CD, Ansible |
 | **Chicago Forecast**<br>[live](https://chicago-crime-forecast.vercel.app) · [code](https://github.com/Firas-eng-hub/chicago-crime-forecast) | Forecasts daily reported crimes per area. Average error 2.41, against 3.29 for "same day last week". Retraining needs human approval. | Spark, FastAPI, Elasticsearch |
 | **Chess Endgame AI**<br>[play](https://firas-eng-hub.github.io/RL-CHESS-ENDGAME/app/) · [code](https://github.com/Firas-eng-hub/RL-CHESS-ENDGAME) | Play the lone king against agents trained to mate with king and queen. The best DQN mates in 58.3% of 1,000 test games, measured against an exact solver that never misses. | Reinforcement learning, Python, NumPy, JavaScript |
-| **NIDS on a chip**<br>[code](https://github.com/Firas-eng-hub/NIDS-TinyML) | Random Forest intrusion detector quantized to INT16: 87.25% accuracy in about 100 KB of flash and 1 KB of RAM. | Python, C, STM32 |
+| **NIDS on a chip**<br>[code](https://github.com/Firas-eng-hub/NIDS-TinyML) | Random Forest intrusion detector compressed about 400 times to fit an STM32: 87.25% on-device accuracy in about 100 KB of flash and 1 KB of RAM. | Python, C, STM32 |
 | **OliveBranch**<br>[live](https://olivesoft-lime.vercel.app) · [code](https://github.com/Firas-eng-hub/Olivesoft) | Finds public IT tenders, matches them against internal CVs and references, and drafts an editable PPTX or PDF proposal. | JavaScript, n8n, Qdrant |
 | **ENIT Connect**<br>[live](https://enit-connect.vercel.app) · [code](https://github.com/Firas-eng-hub/Enit_Connect) | Career platform for ENIT students, alumni and companies. | React, Express, PostgreSQL, Docker |
+
+**Infrastructure and networking**
+
+- **Hybrid HIDS/NIDS infrastructure (NetDevOps)**, Nov to Dec 2026: network as code. GitHub Actions on a self-hosted runner deploys, configures and tests a 4-router OSPF lab through GNS3, secured with pfSense and Suricata, monitored with SNMPv3 and Zabbix, and linked to AWS EC2 over WireGuard.
+- **Congestion-aware routing in a software-defined data center**, in progress, team of 3: a Python SDN controller (OS-Ken, OpenFlow 1.3, Mininet) that monitors link load and reroutes large flows across a fat-tree network.
 
 <details>
 <summary><b>More projects</b></summary>
@@ -50,25 +55,25 @@ I'm **Mohamed Firas Berriri**, a final-year telecommunications engineering stude
 <br>
 
 **DRÄXLMAIER Group (METS)**, Process Automation Intern, Jul to Aug 2026<br>
-Designed and deployed a visitor and intern badge workflow with Microsoft Forms, SharePoint, Power Automate, Word and Outlook. It centralises records, badge generation, status tracking and email notifications. **Adopted by the company.**
+Compared custom development, n8n and Microsoft 365, then built a badge workflow (Forms, SharePoint, Power Automate, Word, Outlook) from requirements to deployment, with status tracking, duplicate checks, validity rules and automatic emails. **Adopted company-wide.**
 
-**ACTIA Engineering Services**, Year-End Project (PFA2), Dec 2025 to May 2026<br>
-TinyML network intrusion detector: Random Forest trained on CSE-CIC-IDS2018, quantized to INT16 and running in C on an STM32.
+**ACTIA Engineering Services and ENIT**, second-year research project (PFA2), Dec 2025 to May 2026<br>
+TinyML network intrusion detector on an STM32: Random Forest trained on CSE-CIC-IDS2018 (19M+ flows), compressed with pruning, INT16 quantization and a custom C code generator. Validated with live traffic on the device: **87.25% accuracy, 99.7% brute-force recall**.
 
-**L2T, Sousse**, Cloud Infrastructure Intern, Jun to Jul 2025<br>
-Deployed and configured multi-node Kubernetes clusters with Kubespray and Ansible, with Docker for containerized workloads and Lens for cluster management.
+**L2T (Landolsi Telecom Technology), Sousse**, Cloud Infrastructure Intern, Jun to Jul 2025<br>
+Compared Kubespray and K3s, then deployed multi-node Kubernetes clusters reproducibly with Kubespray and Ansible. Deployed apps with HAProxy, RBAC, Ingress and Network Policies, monitored with Lens. The work was reused for a migration.
 
 **Certifications**: Fundamentals of MLOps (KodeKloud, 2026), CCNA Introduction to Networks (Cisco / ENIT, 2025), Efficient LLM Customization (NVIDIA / DeepLearning, 2024)
 
-**Leadership**: Treasurer of the IEEE Computer Society Chapter at ENIT SB. Organizer for IEEEXtreme, WIEAct and IEEE LUMEN.
+**Leadership**: Treasurer of the IEEE Computer Society Chapter at ENIT SB. Organizer for IEEEXtreme, WIEAct and IEEE LUMEN. Member of Enactus and Golden Member of G2FOSS.
 
-**Languages**: Arabic (native), French (fluent), English (B2), German (A2)
+**Languages**: Arabic (native), French (B2), English (B2), German (A2), Japanese (A1)
 
 </details>
 
 ## Stack
 
-<img src="assets/stack.svg" width="100%" alt="Kubernetes, Docker, Ansible, ArgoCD, Python, TypeScript, React, Flutter, PostgreSQL, TinyML, RAG, n8n, Spark, GitHub Actions, Linux" />
+<img src="assets/stack.svg" width="100%" alt="Kubernetes, Docker, Helm, Ansible, ArgoCD, AWS, Python, TypeScript, React, Flutter, PostgreSQL, TinyML, RAG, n8n, Spark, GitHub Actions, Linux" />
 
 ## Activity
 
@@ -95,14 +100,14 @@ Deployed and configured multi-node Kubernetes clusters with Kubespray and Ansibl
 <br>
 
 **Mohamed Firas Berriri** — élève ingénieur en dernière année de Télécommunications à l'**ENIT**, spécialité Cloud.<br>
-Je recherche un **PFE de 6 mois à partir de février 2027** en **Cloud, DevOps ou IA**.
+Je recherche un **PFE de 6 mois à partir de février ou mars 2027** en **Cloud, DevOps ou IA**, avec un logement disponible à **Lyon et Paris**.
 
-- **DRÄXLMAIER Group (METS)** — Stage automatisation des processus · juil.–août 2026 : workflow de gestion des badges visiteurs et stagiaires (Forms, SharePoint, Power Automate, Word, Outlook), adopté par l'entreprise.
-- **ACTIA Engineering Services** — PFA2 · déc. 2025–mai 2026 : détecteur d'intrusions réseau TinyML (Random Forest, CSE-CIC-IDS2018) quantifié en INT16 sur STM32 — **87,25 %** de précision, ~100 Ko de flash, ~1 Ko de RAM.
-- **L2T, Sousse** — Stage infrastructure cloud · juin–juil. 2025 : déploiement de clusters Kubernetes multi-nœuds avec Kubespray, Ansible et Docker.
+- **DRÄXLMAIER Group (METS)** — Stage automatisation des processus · juil.–août 2026 : workflow de gestion des badges visiteurs et stagiaires (Forms, SharePoint, Power Automate, Word, Outlook), adopté dans toute l'entreprise.
+- **ACTIA Engineering Services** — PFA2 · déc. 2025–mai 2026 : détecteur d'intrusions réseau TinyML (Random Forest, CSE-CIC-IDS2018) compressé environ 400 fois sur STM32 — **87,25 %** de précision sur la carte, ~100 Ko de flash, ~1 Ko de RAM.
+- **L2T, Sousse** — Stage infrastructure cloud · juin–juil. 2025 : comparaison de Kubespray et K3s, puis déploiement reproductible de clusters Kubernetes multi-nœuds avec Kubespray et Ansible ; travail réutilisé pour une migration.
 
-**Projets** — EnitConnect (React, Docker, CI/CD GitHub, OVHcloud) · Assistant IA n8n + Groq (Telegram, WhatsApp) · UtopiaHire (IEEE TSYP 13, pitch au CSTAM) · Sakina (Flutter + RAG).
+**Projets** — AgentBazaar (agents LLM, 9 microservices Dapr, GitOps sur k3s avec Argo CD) · Infrastructure hybride HIDS/NIDS en NetDevOps (GNS3, OSPF, pfSense, Suricata, AWS) · Routage SDN tenant compte de la congestion (OpenFlow, en cours) · EnitConnect (React, Docker, CI/CD GitHub, OVHcloud) · Assistant IA n8n + Groq (Telegram, WhatsApp) · UtopiaHire (IEEE TSYP 13, pitch au CSTAM) · Sakina (Flutter + RAG).
 
 </details>
 
-<a href="mailto:mohamedfiras.berriri@etudiant-enit.utm.tn"><img src="assets/open.svg" width="100%" alt="Open for a 6-month Cloud, DevOps or AI PFE from February 2027" /></a>
+<a href="mailto:mohamedfiras.berriri@etudiant-enit.utm.tn"><img src="assets/open.svg" width="100%" alt="Open for a 6-month Cloud, DevOps or AI PFE from February or March 2027" /></a>
