@@ -1,3 +1,3 @@
 <!doctype html><meta charset=utf8><style>@font-face{font-family:AX;src:url(fonts/ax.woff2)}@font-face{font-family:JB;src:url(fonts/jb.woff2)}body{margin:0;background:#000}</style><body><script>const SCENES={}</script><script src=engine.js></script><script src=hero.js></script><script src=panels.js></script><script>
-let F,S;window.start=async n=>{await Promise.all([document.fonts.load('40px AX'),document.fonts.load('40px JB')]);S=SCENES[n];F=new Film(S.W,S.H);await S.init(F);return{T:S.T,fps:S.fps}};
+let F,S;window.start=async n=>{await Promise.all([document.fonts.load('40px AX'),document.fonts.load('40px JB')]);S=SCENES[n];F=new Film(S.W,S.H);F.cy=S.cy;await S.init(F);return{T:S.T,fps:S.fps}};
 window.frame=t=>{F.begin();S.draw(F,t);F.end();return F.c.toDataURL('image/png')}</script>

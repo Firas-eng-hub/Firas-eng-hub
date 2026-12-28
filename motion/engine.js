@@ -47,10 +47,13 @@ class Film{
 // camera: returns view-space [x,y,z], z forward
 function cam(eye,at,roll=0){let f=[at[0]-eye[0],at[1]-eye[1],at[2]-eye[2]],l=Math.hypot(...f);f=f.map(v=>v/l);let r=[f[2],0,-f[0]];l=Math.hypot(...r)||1;r=r.map(v=>v/l);const u=[f[1]*r[2]-f[2]*r[1],f[2]*r[0]-f[0]*r[2],f[0]*r[1]-f[1]*r[0]];const c=Math.cos(roll),s=Math.sin(roll);
  return(x,y,z)=>{x-=eye[0];y-=eye[1];z-=eye[2];const a=x*r[0]+y*r[1]+z*r[2],b=x*u[0]+y*u[1]+z*u[2];return[a*c-b*s,a*s+b*c,x*f[0]+y*f[1]+z*f[2]]}}
-const proj=(F,foc)=>v=>[F.W/2+v[0]/v[2]*foc,F.H/2-v[1]/v[2]*foc];
+const proj=(F,foc)=>v=>[F.W/2+v[0]/v[2]*foc,(F.cy??F.H/2)-v[1]/v[2]*foc];
+// solid label so type never competes with the motion behind it
+function plate(x,t,px,y,h,col,right){const w=x.measureText(t).width,p=h*.32,X=right?px-w-p*2:px;x.textAlign='left';x.fillStyle='#04050b';x.fillRect(X,y,w+p*2,h);x.fillStyle=col;x.textBaseline='middle';x.fillText(t,X+p,y+h*.54);x.textBaseline='alphabetic'}
 function line3(F,V,foc,a,b,w,c,i=1,al=0){let p=V(...a),q=V(...b);const N=.08;if(p[2]<N&&q[2]<N)return;if(p[2]<N||q[2]<N){const t=(N-p[2])/(q[2]-p[2]),m=[mix(p[0],q[0],t),mix(p[1],q[1],t),N];if(p[2]<N)p=m;else q=m}
  const z=(p[2]+q[2])/2,P=proj(F,foc),A=P(p),B=P(q);F.line(A[0],A[1],B[0],B[1],Math.min(w*foc/z,9),c,i,al)}
 const big=(x,s)=>{x.font=s+'px AX';x.textBaseline='alphabetic'},mono=(x,s)=>{x.font=s+'px JB';x.textBaseline='alphabetic'};
-// standard panel caption
-function caption(F,title,sub,size=64,pad=30){const x=F.x;const g=x.createLinearGradient(0,F.H-150,0,F.H);g.addColorStop(0,'rgba(4,5,11,0)');g.addColorStop(1,'rgba(4,5,11,.92)');x.fillStyle=g;x.fillRect(0,F.H-150,F.W,150);
- big(x,size);x.fillStyle='#fff';x.textAlign='left';x.fillText(title,pad-size*.05,F.H-pad-32);mono(x,19);x.fillStyle='#ffd91a';x.fillText(sub,pad,F.H-pad+2)}
+// standard panel caption: solid black floor, short fade above it
+const capH=size=>size*.78+26+58;
+function caption(F,title,sub,size=64,pad=30){const x=F.x,h=capH(size),y=F.H-h,g=x.createLinearGradient(0,y-46,0,y);g.addColorStop(0,'rgba(4,5,11,0)');g.addColorStop(1,'rgba(4,5,11,1)');x.fillStyle=g;x.fillRect(0,y-46,F.W,47);x.fillStyle='#04050b';x.fillRect(0,y,F.W,h);
+ x.textAlign='left';big(x,size);x.fillStyle='#fff';x.fillText(title,pad-size*.05,F.H-pad-34);mono(x,26);x.fillStyle='#ffd91a';x.fillText(sub,pad,F.H-pad+5)}
