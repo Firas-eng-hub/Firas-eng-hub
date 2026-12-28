@@ -1,10 +1,10 @@
 // Reading panels: large still type on solid colour. node motion/text.mjs -> assets/text/*.svg
 // Every panel has a phone version (-m). *stars* mark the words to stress.
-import fs from 'fs';import path from 'path';import {fileURLToPath} from 'url';
+import fs from 'fs';import path from 'path';import {fileURLToPath} from 'url';import './theme.js';
 const here=path.dirname(fileURLToPath(import.meta.url)),out=path.join(here,'../assets/text');fs.mkdirSync(out,{recursive:true});
-const A=JSON.parse(fs.readFileSync(path.join(here,'fonts/advances.json'))),B='#2447ff',Y='#ffd91a',K='#04050b';
+const A=JSON.parse(fs.readFileSync(path.join(here,'fonts/advances.json'))),{main:B,hi:Y,bg:K,panel:N,fg:I}=TH;
 const face=(n,f)=>'@font-face{font-family:'+n+';src:url(data:font/woff2;base64,'+fs.readFileSync(path.join(here,'fonts',f+'.woff2')).toString('base64')+')}';
-const css='<style>'+face('AX','ax')+face('AT','at')+face('JB','jb')+'.AX{font-family:AX,Arial Black,sans-serif}.AT{font-family:AT,Arial,sans-serif}.JB{font-family:JB,ui-monospace,monospace}</style>';
+const css='<style>'+face('AX','display')+face('AT','text')+'.AX{font-family:AX,Arial Black,sans-serif}.AT{font-family:AT,Arial,sans-serif}.JB{font-family:AT,Arial,sans-serif}</style>';
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const width=(s,f,z)=>[...s].reduce((a,c)=>a+(A[f][c.codePointAt(0)]??.6),0)*z;
 // wrap to lines of [word, stressed]
@@ -17,16 +17,16 @@ const arrow=(x,y,s,c)=>'<path transform="translate('+x+' '+y+') scale('+s+')" d=
 
 // intro
 const intro=["I'm *Mohamed Firas Berriri*, a final-year telecommunications engineering student at *ENIT* in Tunis, specialising in cloud.",'I build things that run: Kubernetes clusters, CI/CD pipelines, machine learning on a microcontroller, a modem made of sound.','6-month PFE in Cloud, DevOps or AI','From February or March 2027. Housing available in Lyon and Paris.'];
-for(const m of[0,1]){const W=m?640:1200,p=m?36:48,z=m?44:50,z2=m?33:34,a=block(intro[0],'AT',z,z*1.2,p,p+4,W-2*p,'#fff',Y),b=block(intro[1],'AT',z2,z2*1.36,p,p+a.h+(m?28:26),W-2*p,'#fff',Y),y=p+a.h+b.h+(m?28:26)+p,
- c=block(intro[2],'AX',m?43:44,m?52:52,p,y+34,W-2*p,K,K),d=block(intro[3],'AT',z2,z2*1.34,p,y+34+c.h+10,W-2*p,K,K),H=y+34+c.h+10+d.h+30;
- save('intro'+(m?'-m':''),W,H,plain(intro.join(' ')),'<rect width="'+W+'" height="'+H+'" fill="'+B+'"/><rect y="'+y+'" width="'+W+'" height="'+(H-y)+'" fill="'+Y+'"/>'+a.svg+b.svg+c.svg+d.svg)}
+for(const m of[0,1]){const W=m?640:1200,p=m?36:48,z=m?44:50,z2=m?33:34,a=block(intro[0],'AT',z,z*1.2,p,p+4,W-2*p,I,Y),b=block(intro[1],'AT',z2,z2*1.36,p,p+a.h+(m?28:26),W-2*p,I,Y),y=p+a.h+b.h+(m?28:26)+p,
+ c=block(intro[2],'AX',m?46:58,m?54:64,p,y+34,W-2*p,K,K),d=block(intro[3],'AT',z2,z2*1.34,p,y+34+c.h+10,W-2*p,K,K),H=y+34+c.h+10+d.h+30;
+ save('intro'+(m?'-m':''),W,H,plain(intro.join(' ')),'<rect width="'+W+'" height="'+H+'" fill="'+N+'"/><rect y="'+y+'" width="'+W+'" height="'+(H-y)+'" fill="'+Y+'"/>'+a.svg+b.svg+c.svg+d.svg)}
 
 // rows: [name, small line, text, link?]
-function rows(file,list,start=0){for(const m of[0,1]){const W=m?640:1200;let y=0,s='';list.forEach(([name,sub,text,link],i)=>{const c=(i+start)%2?B:Y,ink=(i+start)%2?'#fff':K,p=m?32:28,bw=m?W:350,nz=m?40:32,inner=bw-2*p-(link&&m?50:0);
+function rows(file,list,start=0){for(const m of[0,1]){const W=m?640:1200;let y=0,s='';list.forEach(([name,sub,text,link],i)=>{const c=(i+start)%2?B:Y,ink=(i+start)%2?I:K,p=m?32:28,bw=m?W:350,nz=m?46:38,inner=bw-2*p-(link&&m?50:0);
   let z=nz;while(Math.max(...name.split(' ').map(w=>width(w,'AX',z)))>inner)z--;
-  if(m){const n=block(name,'AX',z,z*1.12,p,y+24,inner,ink,ink),u=block(sub,'JB',22,30,p,y+24+n.h+8,W-2*p,ink,ink),h1=24+n.h+8+u.h+16,t=block(text,'AT',33,45,p,y+h1+26,W-2*p,'#fff',Y),h=h1+26+t.h+34;
+  if(m){const n=block(name,'AX',z,z*1.12,p,y+24,inner,ink,ink),u=block(sub,'JB',25,33,p,y+24+n.h+8,W-2*p,ink,ink),h1=24+n.h+8+u.h+16,t=block(text,'AT',33,45,p,y+h1+26,W-2*p,I,Y),h=h1+26+t.h+34;
    s+='<rect y="'+y+'" width="'+W+'" height="'+h+'" fill="'+K+'"/><rect y="'+y+'" width="'+W+'" height="'+h1+'" fill="'+c+'"/>'+n.svg+u.svg+t.svg+(link?arrow(W-p-32,y+28,1,ink):'');y+=h}
-  else{const n=block(name,'AX',z,z*1.12,p,0,inner,ink,ink),u=block(sub,'JB',18,25,p,0,inner,ink,ink),t=block(text,'AT',29,40,bw+36,0,W-bw-72-(link?46:0),'#fff',Y),h=Math.max(n.h+10+u.h,t.h)+56,g=(b,o)=>'<g transform="translate(0 '+(y+o).toFixed(1)+')">'+b.svg+'</g>',o=(h-n.h-10-u.h)/2;
+  else{const n=block(name,'AX',z,z*1.12,p,0,inner,ink,ink),u=block(sub,'JB',20,26,p,0,inner,ink,ink),t=block(text,'AT',29,40,bw+36,0,W-bw-72-(link?46:0),I,Y),h=Math.max(n.h+10+u.h,t.h)+56,g=(b,o)=>'<g transform="translate(0 '+(y+o).toFixed(1)+')">'+b.svg+'</g>',o=(h-n.h-10-u.h)/2;
    s+='<rect y="'+y+'" width="'+W+'" height="'+h+'" fill="'+K+'"/><rect y="'+y+'" width="'+bw+'" height="'+h+'" fill="'+c+'"/>'+g(n,o)+g(u,o+n.h+10)+g(t,(h-t.h)/2+2)+(link?arrow(W-64,y+28,1,Y):'');y+=h}
   if(i<list.length-1)y+=8});save(file+(m?'-m':''),W,y,list.map(r=>r[0]+', '+r[1]+'. '+plain(r[2])).join(' '),s)}}
 export const projects={

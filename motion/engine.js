@@ -1,5 +1,7 @@
 // Tiny film engine: capsules + polygons in HDR, bloom, crisp 2D text on top.
-const BLUE=[.10,.20,1], YEL=[1,.80,.02], WHITE=[1,1,1], BG='#04050b';
+// Light is drawn in three inks (violet, copper, white) and coloured from theme.js at the end.
+const V3=k=>'vec3('+[1,3,5].map(i=>(parseInt(TH[k].slice(i,i+2),16)/255).toFixed(4)).join(',')+')';
+const BLUE=[1,0,0], YEL=[0,1,0], WHITE=[0,0,1], BG=TH.bg;
 const TAU=Math.PI*2, clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x, mix=(a,b,t)=>a+(b-a)*t;
 const seg01=(t,a,b)=>clamp((t-a)/(b-a)), smooth=t=>t*t*(3-2*t);
 const inExpo=t=>t<=0?0:Math.pow(2,10*t-10), outExpo=t=>t>=1?1:1-Math.pow(2,-10*t);
@@ -20,7 +22,7 @@ class Film{
   this.pP=prog(vs+'layout(location=0)in vec2 a;layout(location=1)in vec4 c;uniform vec2 R;out vec4 C;void main(){C=c;gl_Position=vec4(a/R*2.-1.,0,1);gl_Position.y*=-1.;}',fs+'in vec4 C;out vec4 o;void main(){o=C;}');
   const q=vs+'out vec2 v;void main(){v=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;gl_Position=vec4(v*2.-1.,0,1);}';
   this.pB=prog(q,fs+'in vec2 v;uniform sampler2D s;uniform vec2 d;out vec4 o;void main(){vec3 c=vec3(0);float t=0.;for(int i=-6;i<=6;i++){float w=exp(-float(i*i)/14.);c+=min(texture(s,v+d*float(i)).rgb,vec3(6.))*w;t+=w;}o=vec4(c/t,1);}');
-  this.pF=prog(q,fs+'in vec2 v;uniform sampler2D s,b1,b2,b3,tx;uniform float fl,k;out vec4 o;void main(){vec3 c=texture(s,v).rgb*k;c+=(texture(b1,v).rgb*.35+texture(b2,v).rgb*.4+texture(b3,v).rgb*.45)*k;vec2 u=v-.5;c*=1.-dot(u,u)*.7;c=1.-exp(-c*1.5);c+=vec3(.012,.016,.04)*(1.-dot(u,u)*2.);c+=fl*vec3(.75,.85,1.);vec4 t=texture(tx,vec2(v.x,1.-v.y));o=vec4(c*(1.-t.a)+t.rgb,1);}');
+  this.pF=prog(q,fs+'in vec2 v;uniform sampler2D s,b1,b2,b3,tx;uniform float fl,k;out vec4 o;void main(){vec3 c=texture(s,v).rgb*k;c+=(texture(b1,v).rgb*.35+texture(b2,v).rgb*.4+texture(b3,v).rgb*.45)*k;vec2 u=v-.5;c*=1.-dot(u,u)*.7;vec3 w=1.-exp(-c*1.7);c='+V3('bg')+';c=mix(c,mix('+V3('main')+','+V3('hot')+',smoothstep(.72,1.,w.r)),w.r);c=mix(c,mix('+V3('hi')+','+V3('hiHot')+',smoothstep(.8,1.,w.g)),w.g);c=mix(c,vec3(1.),w.b);c=mix(c,'+V3('hi')+',min(fl*.7,1.));vec4 t=texture(tx,vec2(v.x,1.-v.y));o=vec4(c*(1.-t.a)+t.rgb,1);}');
   const fbo=(w,h)=>{const t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA16F,w,h,0,g.RGBA,g.HALF_FLOAT,null);for(const[k,v]of[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,k,v);const f=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,f);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,t,0);return{t,f,w,h}};
   this.main=fbo(W,H);this.bl=[2,5,12].map(d=>[fbo(W/d|0,H/d|0),fbo(W/d|0,H/d|0)]);
   this.tt=g.createTexture();g.bindTexture(g.TEXTURE_2D,this.tt);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
@@ -49,11 +51,11 @@ function cam(eye,at,roll=0){let f=[at[0]-eye[0],at[1]-eye[1],at[2]-eye[2]],l=Mat
  return(x,y,z)=>{x-=eye[0];y-=eye[1];z-=eye[2];const a=x*r[0]+y*r[1]+z*r[2],b=x*u[0]+y*u[1]+z*u[2];return[a*c-b*s,a*s+b*c,x*f[0]+y*f[1]+z*f[2]]}}
 const proj=(F,foc)=>v=>[F.W/2+v[0]/v[2]*foc,(F.cy??F.H/2)-v[1]/v[2]*foc];
 // solid label so type never competes with the motion behind it
-function plate(x,t,px,y,h,col,right){const w=x.measureText(t).width,p=h*.32,X=right?px-w-p*2:px;x.textAlign='left';x.fillStyle='#04050b';x.fillRect(X,y,w+p*2,h);x.fillStyle=col;x.textBaseline='middle';x.fillText(t,X+p,y+h*.54);x.textBaseline='alphabetic'}
+function plate(x,t,px,y,h,col,right){const w=x.measureText(t).width,p=h*.32,X=right?px-w-p*2:px;x.textAlign='left';x.fillStyle=TH.bg;x.fillRect(X,y,w+p*2,h);x.fillStyle=col;x.textBaseline='middle';x.fillText(t,X+p,y+h*.54);x.textBaseline='alphabetic'}
 function line3(F,V,foc,a,b,w,c,i=1,al=0){let p=V(...a),q=V(...b);const N=.08;if(p[2]<N&&q[2]<N)return;if(p[2]<N||q[2]<N){const t=(N-p[2])/(q[2]-p[2]),m=[mix(p[0],q[0],t),mix(p[1],q[1],t),N];if(p[2]<N)p=m;else q=m}
  const z=(p[2]+q[2])/2,P=proj(F,foc),A=P(p),B=P(q);F.line(A[0],A[1],B[0],B[1],Math.min(w*foc/z,9),c,i,al)}
 const big=(x,s)=>{x.font=s+'px AX';x.textBaseline='alphabetic'},mono=(x,s)=>{x.font=s+'px JB';x.textBaseline='alphabetic'};
 // standard panel caption: solid black floor, short fade above it
-const capH=size=>size*.78+26+58;
-function caption(F,title,sub,size=64,pad=30){const x=F.x,h=capH(size),y=F.H-h,g=x.createLinearGradient(0,y-46,0,y);g.addColorStop(0,'rgba(4,5,11,0)');g.addColorStop(1,'rgba(4,5,11,1)');x.fillStyle=g;x.fillRect(0,y-46,F.W,47);x.fillStyle='#04050b';x.fillRect(0,y,F.W,h);
- x.textAlign='left';big(x,size);x.fillStyle='#fff';x.fillText(title,pad-size*.05,F.H-pad-34);mono(x,26);x.fillStyle='#ffd91a';x.fillText(sub,pad,F.H-pad+5)}
+const capH=size=>size*.78+98;
+function caption(F,title,sub,size=64,pad=30){const x=F.x;big(x,size);const tw=x.measureText(title).width;if(tw>F.W-pad*2)size*=(F.W-pad*2)/tw;const h=capH(size),y=F.H-h,g=x.createLinearGradient(0,y-46,0,y);g.addColorStop(0,TH.bg+'00');g.addColorStop(1,TH.bg);x.fillStyle=g;x.fillRect(0,y-46,F.W,47);x.fillStyle=TH.bg;x.fillRect(0,y,F.W,h);
+ x.textAlign='left';big(x,size);x.fillStyle=TH.fg;x.fillText(title,pad-size*.05,F.H-pad-42);mono(x,29);x.fillStyle=TH.hi;x.fillText(sub,pad,F.H-pad+5)}

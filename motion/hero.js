@@ -2,10 +2,12 @@
 SCENES.hero={W:1200,H:580,T:12,fps:24,init(F){
  const{W,H}=F,r=rng(7),N=this.N=46000,ROW=100,COL=300;this.ROW=ROW;this.COL=COL;
  const m=document.createElement('canvas');m.width=W;m.height=H;const x=m.getContext('2d');
- this.name=(x,s,fill)=>{x.save();x.translate(W/2,H/2);x.scale(s,s);x.translate(-W/2,-H/2);x.fillStyle=fill;x.textAlign='left';x.textBaseline='alphabetic';
-  const fit=(t,y,w)=>{x.font='200px AX';const k=x.measureText(t),bw=k.actualBoundingBoxLeft+k.actualBoundingBoxRight,q=200*w/bw;x.font=q+'px AX';x.fillText(t,(W-w)/2+k.actualBoundingBoxLeft*q/200,y)};
-  fit('FIRAS',262,820);fit('BERRIRI',478,1110);x.restore()};
- this.name(x,1,'#fff');const d=x.getImageData(0,0,W,H).data,px=[];for(let y=0;y<H;y+=1)for(let X=0;X<W;X+=1)if(d[(y*W+X)*4+3]>128)px.push(X,y);
+ // the lockup: symbol on the left, name beside it. fill colours the name; mk false draws it all in one colour
+ this.name=(x,s,fill,mk=true)=>{x.save();x.translate(W/2,H/2);x.scale(s,s);x.translate(-W/2,-H/2);
+  const X=78,Y=142,D=99;x.strokeStyle=mk?TH.main:fill;x.lineWidth=9;x.beginPath();x.moveTo(X+3*D,Y);x.lineTo(X,Y);x.lineTo(X,Y+3*D);x.moveTo(X,Y+2*D);x.lineTo(X+2*D,Y+2*D);x.stroke();
+  for(let r=0;r<4;r++)for(let c=0;c<4;c++){const on=TH.on(c,r);x.fillStyle=mk?(on?TH.hi:TH.main):fill;x.beginPath();x.arc(X+c*D,Y+r*D,on?25:8,0,TAU);x.fill()}
+  x.fillStyle=fill;x.textAlign='left';x.textBaseline='alphabetic';x.font='200px AX';const q=200*672/x.measureText('Berriri').width;x.font=q+'px AX';x.fillText('Firas',470,118+q*.7);x.fillText('Berriri',470,464);x.restore()};
+ this.name(x,1,TH.fg,false);const d=x.getImageData(0,0,W,H).data,px=[];for(let y=0;y<H;y+=1)for(let X=0;X<W;X+=1)if(d[(y*W+X)*4+3]>128)px.push(X,y);
  this.tx=new Float32Array(N);this.ty=new Float32Array(N);this.rn=new Float32Array(N*4);
  for(let i=0;i<N;i++){const k=(r()*px.length/2|0)*2;this.tx[i]=px[k];this.ty[i]=px[k+1];for(let j=0;j<4;j++)this.rn[i*4+j]=r()}
  // cluster: containers in a lattice
@@ -55,8 +57,8 @@ SCENES.hero={W:1200,H:580,T:12,fps:24,init(F){
   // crisp type
   const x=F.x;const shown=t>=11||t<3.15;if(shown){const imp=t>=11?t-11:t+1;x.save();
    if(t>2.3&&t<4){x.beginPath();const e=(t-2.35)/.6*W;for(let y=0;y<H;y+=5){const j=(hash(y,3)-.2)*110+Math.sin(y*.05)*24;x.rect(e+j,y,W*1.3,5)}x.clip()}
-   if(imp<.5){const o=26*Math.exp(-imp*9);x.globalAlpha=.8;x.save();x.translate(-o,0);this.name(x,C0.s,'#1f3cff');x.restore();x.save();x.translate(o,0);this.name(x,C0.s,'#ffffff');x.restore();x.globalAlpha=1}
-   const gl=mod((imp-.7)/1.5,10),gr=x.createLinearGradient(0,0,W,H*.5);if(gl<1){const c=mix(-.2,1.2,gl);for(const[o,l]of[[-.16,'#ffd91a'],[0,'#ffffff'],[.05,'#ffd91a']])gr.addColorStop(clamp(c+o),l)}else gr.addColorStop(0,'#ffd91a');this.name(x,C0.s,gr);x.restore();
-   const a=outCubic(seg01(imp,.25,.7))*(1-seg01(t<4?t:0,2.2,2.5));if(a>0){x.globalAlpha=a;for(const y of[0,H-72]){x.fillStyle='#04050b';x.fillRect(0,y,W,72)}mono(x,25);x.fillStyle='#fff';x.textAlign='left';x.fillText('MOHAMED FIRAS BERRIRI',45-(1-a)*60,46);x.textAlign='right';x.fillText('ENIT, TUNIS',W-45+(1-a)*60,46);x.textAlign='left';x.fillText('CLOUD / DEVOPS / AI',45-(1-a)*60,H-26);x.textAlign='right';x.fillStyle='#ffd91a';x.fillText('OPEN TO A 6-MONTH PFE, FEB/MAR 2027',W-45+(1-a)*60,H-26);x.globalAlpha=1}}
-  const word=(s,a,b)=>{if(t<a||t>b)return;const i=outExpo(seg01(t,a,a+.5)),o=inCubic(seg01(t,b-.3,b));x.save();big(x,140);const w=x.measureText(s).width+76;x.beginPath();x.rect(0,H-176,w*i*(1-o),146);x.clip();x.fillStyle='#04050b';x.fillRect(0,H-176,w,146);x.textAlign='left';x.fillStyle='#fff';x.fillText(s,38,H-54);x.restore()};word('TELECOM',3.6,6.0);word('CLOUD',7.6,9.75);
+   if(imp<.5){const o=26*Math.exp(-imp*9);x.globalAlpha=.8;x.save();x.translate(-o,0);this.name(x,C0.s,TH.main,false);x.restore();x.save();x.translate(o,0);this.name(x,C0.s,TH.hi,false);x.restore();x.globalAlpha=1}
+   const gl=mod((imp-.7)/1.5,10),gr=x.createLinearGradient(0,0,W,H*.5);if(gl<1){const c=mix(-.2,1.2,gl);for(const[o,l]of[[-.16,TH.fg],[0,TH.hi],[.05,TH.fg]])gr.addColorStop(clamp(c+o),l)}else gr.addColorStop(0,TH.fg);this.name(x,C0.s,gr);x.restore();
+   const a=outCubic(seg01(imp,.25,.7))*(1-seg01(t<4?t:0,2.2,2.5));if(a>0){x.globalAlpha=a;for(const y of[0,H-72]){x.fillStyle=TH.bg;x.fillRect(0,y,W,72)}mono(x,29);x.fillStyle=TH.fg;x.textAlign='left';x.fillText('Mohamed Firas Berriri',45-(1-a)*60,46);x.textAlign='right';x.fillText('ENIT, Tunis',W-45+(1-a)*60,46);x.textAlign='left';x.fillText('Cloud, DevOps, AI',45-(1-a)*60,H-26);x.textAlign='right';x.fillStyle=TH.hi;x.fillText('Open to a 6-month PFE, Feb/Mar 2027',W-45+(1-a)*60,H-26);x.globalAlpha=1}}
+  const word=(s,a,b)=>{if(t<a||t>b)return;const i=outExpo(seg01(t,a,a+.5)),o=inCubic(seg01(t,b-.3,b));x.save();big(x,140);const w=x.measureText(s).width+76;x.beginPath();x.rect(0,H-176,w*i*(1-o),146);x.clip();x.fillStyle=TH.bg;x.fillRect(0,H-176,w,146);x.textAlign='left';x.fillStyle=TH.fg;x.fillText(s,38,H-54);x.restore()};word('Telecom',3.6,6.0);word('Cloud',7.6,9.75);
  }};
