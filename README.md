@@ -1,6 +1,6 @@
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/hero.webp" /><img src="assets/hero.webp" width="100%" alt="Firas Berriri. Cloud, DevOps and AI. Open to a 6-month PFE internship from February or March 2027." /></picture>
 
-<a href="https://www.linkedin.com/in/mohamed-firas-berriri-287b06337/"><img src="assets/linkedin.svg" width="49.5%" alt="LinkedIn" /></a> <a href="mailto:mohamedfiras.berriri@etudiant-enit.utm.tn"><img src="assets/email.svg" width="49.5%" alt="Email" /></a>
+<a href="assets/cv/Mohamed_Firas_Berriri_CV.pdf"><img src="assets/cv.svg" width="32.9%" alt="CV (PDF)" /></a> <a href="https://www.linkedin.com/in/mohamed-firas-berriri-287b06337/"><img src="assets/linkedin.svg" width="32.9%" alt="LinkedIn" /></a> <a href="mailto:mohamedfiras.berriri@etudiant-enit.utm.tn"><img src="assets/email.svg" width="32.9%" alt="Email" /></a>
 
 I'm **Mohamed Firas Berriri**, a final-year telecommunications engineering student at **ENIT** in Tunis, specialising in cloud. I build things that run: Kubernetes clusters, CI/CD pipelines, machine learning on a microcontroller, a modem made of sound. I'm looking for a **6-month PFE in Cloud, DevOps or AI from February or March 2027**, with housing available in **Lyon and Paris**.
 
