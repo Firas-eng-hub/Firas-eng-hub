@@ -76,11 +76,11 @@
 <!-- RECENT:START -->
 | Repository | Description | Language | Last push |
 |---|---|---|---|
+| [Enit_Connect](https://github.com/Firas-eng-hub/Enit_Connect) | ENIT Connect — career platform for ENIT students, alumni and companies. React + TypeScr… | `TypeScript` | 2026-12-28 |
+| [RL-CHESS-ENDGAME](https://github.com/Firas-eng-hub/RL-CHESS-ENDGAME) | Play the lone king against a Deep Q-Network trained to checkmate with king and queen, c… | `Jupyter Notebook` | 2026-12-28 |
+| [airwave](https://github.com/Firas-eng-hub/airwave) | Send text between two phones using only sound. From-scratch OFDM modem in TypeScript, w… | `TypeScript` | 2026-12-28 |
 | [chicago-crime-forecast](https://github.com/Firas-eng-hub/chicago-crime-forecast) | Daily crime forecast for Chicago's 77 community areas: Spark Random Forest, FastAPI, El… | `Python` | 2026-12-27 |
 | [Olivesoft](https://github.com/Firas-eng-hub/Olivesoft) | RFP intelligence pipeline: detect an IT tender → research its organisation → match requ… | `JavaScript` | 2026-12-26 |
-| [notehub](https://github.com/Firas-eng-hub/notehub) | NoteHub — a deliberately vulnerable notes app and stored-XSS lab (CWE-79): correct back… | `HTML` | 2026-12-26 |
-| [Enit_Connect](https://github.com/Firas-eng-hub/Enit_Connect) | ENIT Connect — career platform for ENIT students, alumni and companies. React + TypeScr… | `TypeScript` | 2026-12-23 |
-| [Agent-Bazzar](https://github.com/Firas-eng-hub/Agent-Bazzar) | AI agents that haggle and buy for you: buyer agents negotiate live with the seller agen… | `Python` | 2026-12-20 |
 <!-- RECENT:END -->
 
 </details>
