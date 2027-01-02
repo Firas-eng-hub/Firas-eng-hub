@@ -76,8 +76,8 @@
 <!-- RECENT:START -->
 | Repository | Description | Language | Last push |
 |---|---|---|---|
+| [Enit_Connect](https://github.com/Firas-eng-hub/Enit_Connect) | ENIT Connect — career platform for ENIT students, alumni and companies. React + TypeScr… | `TypeScript` | 2027-01-01 |
 | [chicago-crime-forecast](https://github.com/Firas-eng-hub/chicago-crime-forecast) | Daily crime forecast for Chicago's 77 community areas: Spark Random Forest, FastAPI, El… | `Python` | 2026-12-31 |
-| [Enit_Connect](https://github.com/Firas-eng-hub/Enit_Connect) | ENIT Connect — career platform for ENIT students, alumni and companies. React + TypeScr… | `TypeScript` | 2026-12-28 |
 | [RL-CHESS-ENDGAME](https://github.com/Firas-eng-hub/RL-CHESS-ENDGAME) | Play the lone king against a Deep Q-Network trained to checkmate with king and queen, c… | `Jupyter Notebook` | 2026-12-28 |
 | [airwave](https://github.com/Firas-eng-hub/airwave) | Send text between two phones using only sound. From-scratch OFDM modem in TypeScript, w… | `TypeScript` | 2026-12-28 |
 | [Olivesoft](https://github.com/Firas-eng-hub/Olivesoft) | RFP intelligence pipeline: detect an IT tender → research its organisation → match requ… | `JavaScript` | 2026-12-26 |
